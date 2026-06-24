@@ -1,0 +1,2583 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day 20 — WanderMind · Retention, Engagement & Habit Loop</title>
+    <style>
+        :root {
+            --bg: #f4f7fb;
+            --surface: #fff;
+            --surface2: #f8fafc;
+            --text: #142033;
+            --muted: #64748b;
+            --line: #dce4ee;
+            --primary: #2563eb;
+            --primary2: #1d4ed8;
+            --primarySoft: #eaf1ff;
+            --success: #16845b;
+            --successSoft: #e9f8f1;
+            --warning: #a96207;
+            --warningSoft: #fff6df;
+            --danger: #bd3f49;
+            --dangerSoft: #fff0f1;
+            --purple: #7c3aed;
+            --purpleSoft: #f2eaff;
+            --teal: #0e7490;
+            --tealSoft: #e0f5fb;
+            --shadow: 0 18px 45px rgba(15, 23, 42, .08);
+            --radius: 18px;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.55
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .small {
+            font-size: 12px
+        }
+
+        .mt6 {
+            margin-top: 6px
+        }
+
+        .mt8 {
+            margin-top: 8px
+        }
+
+        .mt12 {
+            margin-top: 12px
+        }
+
+        .mt16 {
+            margin-top: 16px
+        }
+
+        .mt24 {
+            margin-top: 24px
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        .space {
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            align-items: flex-start
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            line-height: 1.25;
+            margin: 0
+        }
+
+        a {
+            color: var(--primary)
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: .09em;
+            text-transform: uppercase;
+            color: var(--primary)
+        }
+
+        /* Topbar */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 12px 22px;
+            background: rgba(255, 255, 255, .95);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(12px)
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px
+        }
+
+        .mark {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--purple));
+            box-shadow: 0 8px 20px rgba(37, 99, 235, .24)
+        }
+
+        .brand strong {
+            display: block;
+            font-size: 15px
+        }
+
+        .brand span {
+            display: block;
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        .topbar .actions {
+            display: flex;
+            gap: 8px
+        }
+
+        .btn {
+            border: 0;
+            border-radius: 11px;
+            padding: 9px 14px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: .16s;
+            font-size: 13px
+        }
+
+        .btn:hover {
+            transform: translateY(-1px)
+        }
+
+        .btn:disabled {
+            opacity: .42;
+            cursor: not-allowed;
+            transform: none
+        }
+
+        .primary {
+            background: var(--primary);
+            color: #fff
+        }
+
+        .primary:hover {
+            background: var(--primary2)
+        }
+
+        .secondary {
+            background: #fff;
+            border: 1px solid var(--line);
+            color: var(--text)
+        }
+
+        .ghost {
+            background: transparent;
+            color: var(--muted)
+        }
+
+        .smallbtn {
+            padding: 7px 11px;
+            font-size: 12px;
+            border-radius: 9px
+        }
+
+        /* Section nav */
+        .secnav {
+            position: sticky;
+            top: 65px;
+            z-index: 50;
+            background: rgba(244, 247, 251, .96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--line);
+            padding: 9px 22px;
+            display: flex;
+            gap: 6px;
+            overflow-x: auto
+        }
+
+        .secnav a {
+            flex: none;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--muted);
+            background: #fff;
+            border: 1px solid var(--line);
+            padding: 6px 10px;
+            border-radius: 999px;
+            white-space: nowrap
+        }
+
+        .secnav a:hover {
+            border-color: #9bbaff;
+            color: var(--primary)
+        }
+
+        .secnav a.day18 {
+            border-style: dashed
+        }
+
+        main {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 24px 22px 80px
+        }
+
+        section.block {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 26px;
+            margin-bottom: 26px;
+            scroll-margin-top: 120px
+        }
+
+        .sec-head {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            margin-bottom: 6px
+        }
+
+        .sec-tag {
+            flex: none;
+            min-width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            font-size: 15px;
+            color: #fff;
+            background: linear-gradient(135deg, var(--primary), var(--purple))
+        }
+
+        .sec-head h2 {
+            font-size: 21px
+        }
+
+        .sec-head .sub {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 3px
+        }
+
+        .lead {
+            color: var(--muted);
+            font-size: 13.5px;
+            margin: 14px 0 6px
+        }
+
+        .notice {
+            padding: 11px 13px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            font-size: 12.5px;
+            display: flex;
+            gap: 9px;
+            align-items: flex-start;
+            background: var(--surface2)
+        }
+
+        .notice .ic {
+            font-weight: 900;
+            flex: none
+        }
+
+        .notice.info {
+            background: var(--primarySoft);
+            border-color: #cadbff;
+            color: #244a86
+        }
+
+        .notice.success {
+            background: var(--successSoft);
+            border-color: #bfe9d5;
+            color: #176847
+        }
+
+        .notice.warning {
+            background: var(--warningSoft);
+            border-color: #ffe0a0;
+            color: #80500c
+        }
+
+        .notice.danger {
+            background: var(--dangerSoft);
+            border-color: #ffd0d4;
+            color: #953039
+        }
+
+        .notice.purple {
+            background: var(--purpleSoft);
+            border-color: #ddc9ff;
+            color: #5b21b6
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 999px;
+            padding: 4px 9px;
+            font-size: 10px;
+            font-weight: 900;
+            white-space: nowrap
+        }
+
+        .badge.info {
+            background: var(--primarySoft);
+            color: var(--primary)
+        }
+
+        .badge.act {
+            background: var(--successSoft);
+            color: var(--success)
+        }
+
+        .badge.ask {
+            background: var(--warningSoft);
+            color: var(--warning)
+        }
+
+        .badge.stop {
+            background: var(--dangerSoft);
+            color: var(--danger)
+        }
+
+        .badge.day18 {
+            background: #eef2f7;
+            color: #475569;
+            border: 1px dashed #b6c2d4
+        }
+
+        .badge.day20 {
+            background: var(--purpleSoft);
+            color: #6d28d9
+        }
+
+        table.tbl {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 14px;
+            font-size: 12.5px
+        }
+
+        table.tbl th,
+        table.tbl td {
+            border: 1px solid var(--line);
+            padding: 10px 11px;
+            vertical-align: top;
+            text-align: left
+        }
+
+        table.tbl th {
+            background: #142033;
+            color: #fff;
+            font-size: 11px;
+            letter-spacing: .02em
+        }
+
+        table.tbl tbody th {
+            background: var(--surface2);
+            color: var(--text);
+            font-weight: 800;
+            width: 190px
+        }
+
+        table.tbl tr:nth-child(even) td {
+            background: #fbfdff
+        }
+
+        .ex-tbl th {
+            background: #33415a
+        }
+
+        .ex caption,
+        .cap {
+            caption-side: top;
+            text-align: left;
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 4px
+        }
+
+        /* flow chains */
+        .chain {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            margin: 14px 0
+        }
+
+        .chain .node {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 11px 14px;
+            font-size: 12.5px;
+            position: relative
+        }
+
+        .chain .node strong {
+            font-size: 12.5px
+        }
+
+        .chain .node span {
+            color: var(--muted);
+            font-size: 11.5px;
+            display: block
+        }
+
+        .chain .arr {
+            align-self: center;
+            color: #9bbaff;
+            font-weight: 900;
+            font-size: 14px;
+            line-height: 1;
+            padding: 5px 0
+        }
+
+        .chain.hl .node.key {
+            border: 2px solid #8eb0ff;
+            background: #f6f9ff
+        }
+
+        .hflow {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            align-items: stretch
+        }
+
+        .hflow .node {
+            flex: 1;
+            min-width: 135px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 11px
+        }
+
+        .hflow .node .n {
+            display: inline-grid;
+            place-items: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 7px;
+            background: var(--primarySoft);
+            color: var(--primary);
+            font-size: 10px;
+            font-weight: 900
+        }
+
+        .hflow .node h4 {
+            font-size: 12px;
+            margin: 7px 0 3px
+        }
+
+        .hflow .node p {
+            font-size: 10.5px;
+            color: var(--muted);
+            margin: 0
+        }
+
+        .hflow .node.value {
+            border: 2px solid #bfe9d5;
+            background: #f3fbf7
+        }
+
+        .hflow .node.action {
+            border: 2px solid #8eb0ff;
+            background: #f6f9ff
+        }
+
+        .grid2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+
+        .grid3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 14px
+        }
+
+        .card h4 {
+            font-size: 12.5px;
+            margin-bottom: 5px
+        }
+
+        .card p {
+            font-size: 12px;
+            color: var(--muted);
+            margin: 0
+        }
+
+        .card.good {
+            border-color: #bfe9d5;
+            background: #f7fcf9
+        }
+
+        .card.warn {
+            border-color: #ffe0a0;
+            background: #fffdf6
+        }
+
+        /* friction labels */
+        .lab {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            border-radius: 8px;
+            padding: 3px 8px;
+            font-size: 10px;
+            font-weight: 900
+        }
+
+        .lab.keep {
+            background: var(--successSoft);
+            color: var(--success)
+        }
+
+        .lab.remove {
+            background: var(--dangerSoft);
+            color: var(--danger)
+        }
+
+        .lab.delay {
+            background: var(--warningSoft);
+            color: var(--warning)
+        }
+
+        .lab.simplify {
+            background: var(--primarySoft);
+            color: var(--primary)
+        }
+
+        /* measurement ladder */
+        .ladder {
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 7px;
+            margin-top: 14px
+        }
+
+        .rung {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 12px;
+            align-items: center;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 11px 13px;
+            background: #fff
+        }
+
+        .rung .lvl {
+            font-weight: 900;
+            font-size: 12px;
+            color: var(--primary)
+        }
+
+        .rung small {
+            color: var(--muted)
+        }
+
+        .rung.ns {
+            border: 2px solid var(--purple);
+            background: var(--purpleSoft)
+        }
+
+        .rung .mets {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap
+        }
+
+        .pill {
+            font-size: 10.5px;
+            font-weight: 800;
+            background: var(--surface2);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 3px 9px
+        }
+
+        .pill.on {
+            background: var(--primarySoft);
+            border-color: #9bbaff;
+            color: var(--primary)
+        }
+
+        .pill.off {
+            opacity: .5;
+            text-decoration: line-through
+        }
+
+        /* hook loop */
+        .hook {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 14px
+        }
+
+        .hstep {
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 13px;
+            background: #fff;
+            position: relative
+        }
+
+        .hstep .k {
+            font-size: 10px;
+            font-weight: 900;
+            color: #fff;
+            background: var(--purple);
+            border-radius: 999px;
+            padding: 3px 8px;
+            display: inline-block
+        }
+
+        .hstep h4 {
+            font-size: 13px;
+            margin: 8px 0 5px
+        }
+
+        .hstep p {
+            font-size: 11.5px;
+            color: var(--muted);
+            margin: 0
+        }
+
+        .hstep:not(:last-child):after {
+            content: "→";
+            position: absolute;
+            right: -9px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #c4b5fd;
+            font-weight: 900;
+            z-index: 2
+        }
+
+        /* interactive redesign */
+        .demo-wrap {
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            overflow: hidden;
+            background: #fbfdff;
+            margin-top: 16px
+        }
+
+        .demo-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--line);
+            background: #fff
+        }
+
+        .ttv {
+            display: flex;
+            gap: 14px;
+            font-size: 11px
+        }
+
+        .ttv b {
+            font-size: 15px;
+            display: block;
+            color: var(--primary)
+        }
+
+        .ttv .before b {
+            color: var(--danger)
+        }
+
+        .ttv .after b {
+            color: var(--success)
+        }
+
+        .demo-screen {
+            padding: 18px;
+            min-height: 340px
+        }
+
+        .dstate {
+            display: none;
+            animation: fade .2s ease
+        }
+
+        .dstate.active {
+            display: block
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(4px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        .stepdots {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px
+        }
+
+        .stepdots span {
+            height: 5px;
+            flex: 1;
+            border-radius: 999px;
+            background: #dce4ee
+        }
+
+        .stepdots span.on {
+            background: var(--primary)
+        }
+
+        .hero {
+            padding: 20px;
+            border-radius: 16px;
+            background: linear-gradient(145deg, #eef5ff, #f8f3ff);
+            border: 1px solid #d9e4ff
+        }
+
+        .hero h3 {
+            font-size: 22px;
+            margin: 8px 0
+        }
+
+        .trust {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px
+        }
+
+        .trust span {
+            font-size: 11px;
+            font-weight: 800;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 6px 10px
+        }
+
+        .chips {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin: 6px 0 4px
+        }
+
+        .chip {
+            border: 1px solid var(--line);
+            background: #fff;
+            border-radius: 999px;
+            padding: 7px 12px;
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--text)
+        }
+
+        .chip.selected {
+            background: var(--primarySoft);
+            border-color: #9bbaff;
+            color: var(--primary)
+        }
+
+        .chip.def:after {
+            content: "mặc định";
+            font-size: 8.5px;
+            margin-left: 5px;
+            opacity: .7;
+            font-weight: 700
+        }
+
+        .itin {
+            display: grid;
+            gap: 7px;
+            margin-top: 10px
+        }
+
+        .it {
+            display: grid;
+            grid-template-columns: 52px 1fr auto;
+            gap: 10px;
+            align-items: center;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 10px
+        }
+
+        .it .t {
+            font-size: 11px;
+            font-weight: 900;
+            color: var(--primary)
+        }
+
+        .it h5 {
+            margin: 0;
+            font-size: 12px
+        }
+
+        .it p {
+            margin: 0;
+            font-size: 10px;
+            color: var(--muted)
+        }
+
+        .it .tr {
+            font-size: 9px;
+            background: #eef2f7;
+            color: #475569;
+            border-radius: 999px;
+            padding: 3px 7px
+        }
+
+        .evidence {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin: 4px 0 2px
+        }
+
+        .evidence span {
+            font-size: 10.5px;
+            font-weight: 800;
+            background: var(--successSoft);
+            color: var(--success);
+            border: 1px solid #bfe9d5;
+            border-radius: 999px;
+            padding: 4px 9px
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 20px;
+            transform: translate(-50%, 20px);
+            opacity: 0;
+            background: #142033;
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 11px;
+            font-size: 12px;
+            z-index: 99;
+            transition: .2s;
+            pointer-events: none
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0)
+        }
+
+        .foot {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            padding: 10px
+        }
+
+        iframe.proto {
+            width: 100%;
+            height: 560px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fff
+        }
+
+        @media(max-width:880px) {
+
+            .grid2,
+            .grid3,
+            .hook {
+                grid-template-columns: 1fr
+            }
+
+            .rung {
+                grid-template-columns: 1fr
+            }
+
+            .hstep:after {
+                display: none
+            }
+
+            .ttv {
+                flex-direction: column;
+                gap: 4px
+            }
+
+            table.tbl tbody th {
+                width: auto
+            }
+        }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 11mm
+            }
+
+            .topbar,
+            .secnav,
+            .toast,
+            .topbar .actions {
+                display: none !important
+            }
+
+            body {
+                background: #fff
+            }
+
+            main {
+                max-width: none;
+                padding: 0
+            }
+
+            section.block {
+                box-shadow: none;
+                border: 0;
+                border-top: 2px solid #e2e8f0;
+                border-radius: 0;
+                padding: 14px 0;
+                margin: 0;
+                page-break-inside: avoid
+            }
+
+            .demo-wrap,
+            .card,
+            .rung,
+            .hstep,
+            .chain .node,
+            table.tbl {
+                page-break-inside: avoid
+            }
+
+            .dstate {
+                display: block !important;
+                border-bottom: 1px dashed #cbd5e1;
+                margin-bottom: 10px;
+                padding-bottom: 10px
+            }
+
+            iframe.proto {
+                height: 360px
+            }
+
+            a {
+                color: var(--text);
+                text-decoration: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="mark">W</div>
+            <div><strong>WanderMind</strong><span>Day 20 · Retention, Engagement & Habit Loop</span></div>
+        </div>
+        <div class="actions">
+            <button class="btn ghost smallbtn" onclick="window.print()">🖨 In / Export PDF</button>
+            <a class="btn secondary smallbtn" href="preview.html" target="_blank">↗ Mở prototype Day 18</a>
+        </div>
+    </header>
+
+    <nav class="secnav" aria-label="Mục lục">
+        <a class="day18" href="#s00">00 · Current State (Day 18)</a>
+        <a href="#s01">01 · Retention Canvas</a>
+        <a href="#s02">02 · Core Action & Active User</a>
+        <a href="#s03">03 · Frequency & Retention Metric</a>
+        <a href="#s04">04 · Onboarding Audit</a>
+        <a href="#s05">05 · Redesigned Onboarding</a>
+        <a href="#s06">06 · Before/After & Recovery</a>
+        <a href="#s07">07 · Measurement Ladder</a>
+        <a href="#s08">08 · North Star</a>
+        <a href="#s09">09 · Nature vs Nurture</a>
+        <a href="#s10">10 · Hook Review</a>
+        <a href="#s11">11 · Tracking Requirement</a>
+        <a href="#s12">12 · Demo Path</a>
+    </nav>
+
+    <main>
+
+        <!-- INTRO -->
+        <section class="block" id="intro">
+            <div class="sec-head">
+                <div class="sec-tag" style="background:linear-gradient(135deg,var(--teal),var(--primary))">D20</div>
+                <div>
+                    <div class="eyebrow">Track 1 · Mã HV 2A202600959 · Lê Đức Việt</div>
+                    <h2>WanderMind — AI Travel Planner · Retention, Engagement & Habit Loop</h2>
+                    <div class="sub">Tiếp tục prototype Ngày 18, áp dụng kiến thức Ngày 19 để đi từ use case và hành vi
+                        tự nhiên tới core action, retention metric, onboarding và habit loop.</div>
+                </div>
+            </div>
+            <div class="notice info mt16"><span class="ic">ⓘ</span>
+                <div><strong>Cách đọc tài liệu này:</strong> Mục <span class="badge day18">Day 18</span> là phần đã làm
+                    ở Ngày 18 (giữ nguyên làm đầu vào). Mục <span class="badge day20">Day 20</span> là phần bổ sung mới.
+                    Prototype Ngày 18 nằm ở <a href="preview.html" target="_blank">preview.html</a>; phần
+                    <strong>onboarding được thiết kế lại</strong> (mục 05) là bản tương tác chạy được ngay trong trang
+                    này.
+                </div>
+            </div>
+            <div class="chain hl mt16" style="max-width:640px;margin-left:auto;margin-right:auto">
+                <div class="node"><strong>Use case & persona</strong></div>
+                <div class="arr">↓</div>
+                <div class="node"><strong>Hành vi & tần suất tự nhiên</strong></div>
+                <div class="arr">↓</div>
+                <div class="node key"><strong>Core action</strong></div>
+                <div class="arr">↓</div>
+                <div class="node"><strong>Định nghĩa active user</strong></div>
+                <div class="arr">↓</div>
+                <div class="node"><strong>Retention metric</strong></div>
+                <div class="arr">↓</div>
+                <div class="node key"><strong>Onboarding → first core action / aha moment</strong></div>
+                <div class="arr">↓</div>
+                <div class="node"><strong>Nature + Nurture</strong></div>
+                <div class="arr">↓</div>
+                <div class="node"><strong>Habit Loop</strong></div>
+                <div class="arr">↓</div>
+                <div class="node"><strong>Tracking requirement</strong></div>
+            </div>
+            <div class="notice purple mt16"><span class="ic">🧭</span>
+                <div><strong>Luận điểm xuyên suốt:</strong> WanderMind giải một use case <strong>theo chuyến
+                        (episodic)</strong>, không phải hằng ngày. Vì vậy bài lab này <em>không</em> ép DAU / D7
+                    Retention hay một daily habit giả tạo — toàn bộ metric, nurture và Hook Model đều bám theo nhịp tự
+                    nhiên "mỗi khi có một chuyến đi cần lên kế hoạch" (giống cách Zillow xử lý use case mua nhà tần suất
+                    thấp).</div>
+            </div>
+        </section>
+
+        <!-- 00 CURRENT STATE -->
+        <section class="block" id="s00">
+            <div class="sec-head">
+                <div class="sec-tag" style="background:#475569">00</div>
+                <div>
+                    <div class="eyebrow">Điểm xuất phát · <span class="badge day18">Day 18</span></div>
+                    <h2>Prototype Ngày 18 — Current State</h2>
+                    <div class="sub">Lát cắt đã thu gọn: tạo, giải thích và chỉnh một bản lịch trình Đà Nẵng 3N2Đ. Không
+                        booking, không thanh toán.</div>
+                </div>
+            </div>
+            <div class="grid3 mt16">
+                <div class="card">
+                    <h4>🧭 AI có thể</h4>
+                    <p>Hỏi nhu cầu tối thiểu, tạo 2 phương án và chỉnh lịch trình.</p>
+                </div>
+                <div class="card">
+                    <h4>🔎 AI sẽ hỏi</h4>
+                    <p>Khi một giả định có thể làm lịch lệch đáng kể (ASK).</p>
+                </div>
+                <div class="card">
+                    <h4>🛑 AI không tự làm</h4>
+                    <p>Không booking, gửi dữ liệu hay thanh toán (DON'T ACT).</p>
+                </div>
+            </div>
+            <p class="lead">7 trạng thái trong prototype Ngày 18 (giữ nguyên làm đầu vào cho Day 20):</p>
+            <div class="hflow">
+                <div class="node"><span class="n">T0</span>
+                    <h4>Onboarding</h4>
+                    <p>Khả năng, giới hạn, dữ liệu tùy chọn.</p>
+                </div>
+                <div class="node"><span class="n">T1+2</span>
+                    <h4>Làm rõ nhu cầu</h4>
+                    <p>Mood + 3 dữ kiện tối thiểu.</p>
+                </div>
+                <div class="node action"><span class="n">T4</span>
+                    <h4>2 phương án</h4>
+                    <p>First core action: bản nháp đầu tiên.</p>
+                </div>
+                <div class="node"><span class="n">T3</span>
+                    <h4>Giải thích lựa chọn</h4>
+                    <p>Explainability khách sạn.</p>
+                </div>
+                <div class="node"><span class="n">T6</span>
+                    <h4>Lịch quá dày</h4>
+                    <p>Failure & recovery #1.</p>
+                </div>
+                <div class="node"><span class="n">T7</span>
+                    <h4>Dữ liệu lỗi thời</h4>
+                    <p>Evidence & recovery #2.</p>
+                </div>
+                <div class="node value"><span class="n">✓</span>
+                    <h4>Hoàn tất plan</h4>
+                    <p>Act / Ask / Don't Act.</p>
+                </div>
+            </div>
+            <p class="lead">Bản prototype tương tác đầy đủ (nhúng từ <a href="preview.html"
+                    target="_blank">preview.html</a>):</p>
+            <iframe class="proto" src="preview.html" title="WanderMind Day 18 prototype" loading="lazy"></iframe>
+            <div class="notice info mt12"><span class="ic">↗</span>
+                <div>Nếu iframe không hiển thị (mở file trực tiếp), bấm <a href="preview.html" target="_blank">mở
+                        prototype Day 18 ở tab mới</a>.</div>
+            </div>
+        </section>
+
+        <!-- 01 RETENTION CANVAS -->
+        <section class="block" id="s01">
+            <div class="sec-head">
+                <div class="sec-tag">01</div>
+                <div>
+                    <div class="eyebrow">Bài 1 · <span class="badge day20">Day 20</span></div>
+                    <h2>Customer Retention Canvas — Use Case</h2>
+                    <div class="sub">Một use case chính: "Lên kế hoạch một chuyến đi ngắn ngày tới Đà Nẵng". The Who ·
+                        The Why · How Often.</div>
+                </div>
+            </div>
+            <table class="tbl">
+                <thead>
+                    <tr>
+                        <th style="width:150px">Thành phần</th>
+                        <th>Câu trả lời của nhóm</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>The Problem<br><small class="muted">(lời của user)</small></th>
+                        <td>"Mỗi lần muốn đi chơi ngắn ngày, mình mất cả buổi tối lùng blog, group review và Google Maps
+                            mà vẫn <strong>không chắc lịch có hợp lý không</strong> — đi có bị dồn quá không, khách sạn
+                            có đáng tiền không. Thường tới sát ngày vẫn chưa chốt được, đi xong lại tiếc vì sắp xếp chưa
+                            khéo."<br><span class="muted small">Không mô tả bằng tính năng ("cần AI có dashboard"), mà
+                                bằng nỗi đau thật.</span></td>
+                    </tr>
+                    <tr>
+                        <th>The Persona</th>
+                        <td><strong>Cặp đôi đi làm 25–35 tuổi</strong> ở thành phố lớn (HCM/HN), thu nhập trung bình, đi
+                            du lịch nội địa vài lần/năm vào cuối tuần dài hoặc dịp lễ.<br>
+                            • <strong>Mục tiêu:</strong> có một lịch trình "đủ tốt", cân bằng nghỉ ngơi và trải nghiệm,
+                            không phải tự research hàng giờ.<br>
+                            • <strong>Kinh nghiệm:</strong> thành thạo app (Maps, Booking, Traveloka) nhưng không phải
+                            người lập kế hoạch chuyên nghiệp.<br>
+                            • <strong>Điều kiện ảnh hưởng hành vi:</strong> rất ít thời gian rảnh để plan; quyết định
+                            hay bị hoãn tới sát ngày; nhạy cảm với chi phí trong khoảng ngân sách đã chọn.</td>
+                    </tr>
+                    <tr>
+                        <th>Anti-persona</th>
+                        <td>• <strong>Phượt thủ / backpacker</strong> coi việc tự research và ứng biến là một phần niềm
+                            vui — không muốn AI quyết hộ.<br>
+                            • <strong>Khách công tác</strong> có lịch cố định do công ty/đại lý sắp.<br>
+                            • <strong>Đại lý / người tổ chức tour</strong> — họ là nhà cung cấp, không phải end-user có
+                            pain này.<br>
+                            <span class="muted small">Tách ra để không trộn dữ liệu của những nhóm có hành vi và
+                                frequency rất khác nhau.</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>The Why<br><small class="muted">(outcome)</small></th>
+                        <td>Tận hưởng một kỳ nghỉ ngắn mà <strong>không có cảm giác "phí tiền/phí thời gian vì plan
+                                dở"</strong>; giảm lo lắng quyết định sai và đủ tự tin để yên tâm đặt nghỉ. Outcome mong
+                            muốn là <em>sự an tâm + một chuyến đi đáng giá</em>, không phải "có một bản itinerary".</td>
+                    </tr>
+                    <tr>
+                        <th>The Alternative</th>
+                        <td>Hành vi hiện tại khi chưa có WanderMind: đọc blog/TikTok/YouTube du lịch · copy lịch mẫu từ
+                            blog rồi tự sửa · hỏi bạn bè đã đi · tự ghép Google Maps + Google Sheets · hoặc bỏ cuộc → đi
+                            ngẫu hứng / đặt tour trọn gói.<br><span class="muted small">Alternative cho thấy hành vi
+                                thật và giúp ước lượng natural frequency: người ta "lập kế hoạch chuyến đi" theo từng
+                                chuyến, không phải hằng ngày.</span></td>
+                    </tr>
+                    <tr>
+                        <th>The Frequency</th>
+                        <td><strong>Episodic — theo từng chuyến đi (≈ 4–6 lần/năm).</strong> Trong mỗi chuyến, tần suất
+                            tăng vọt: 3–7 ngày trước chuyến user quay lại nhiều lần/ngày để tinh chỉnh, rồi giảm về ~0
+                            cho tới chuyến sau.<br>
+                            • Theo persona: cặp đôi đi làm ~4–6 chuyến/năm; gia đình có con thường thưa hơn (gắn lịch
+                            nghỉ học).<br>
+                            • Theo giai đoạn use case: <em>cao</em> ở pha "đang lên kế hoạch", <em>gần như bằng 0</em>
+                            sau khi đi xong.<br>
+                            <span class="muted small">Không chọn frequency theo mong muốn của team. Đây là điểm tựa cho
+                                mọi quyết định metric phía sau.</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="ex mt16">
+                <div class="cap">Ví dụ hướng dẫn (chỉ minh họa cách suy luận — không phải benchmark). WanderMind gần với
+                    mô hình tần suất của Zillow.</div>
+                <table class="tbl ex-tbl">
+                    <thead>
+                        <tr>
+                            <th>Framework</th>
+                            <th>The Problem</th>
+                            <th>The Why</th>
+                            <th>The Alternative</th>
+                            <th>The Frequency</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Pinterest</strong></td>
+                            <td>"Tôi thấy chán" / muốn xem nội dung quan tâm</td>
+                            <td>Duyệt hình nhanh, lưu lại</td>
+                            <td>Tạp chí, Google Images</td>
+                            <td>Weekly → daily khi đang lập kế hoạch</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Zillow</strong></td>
+                            <td>"Tôi muốn mua nhà" / theo dõi giá nhà</td>
+                            <td>Tìm & so sánh nhà</td>
+                            <td>Báo BĐS, môi giới, diễn đàn</td>
+                            <td>Yearly+ với mua bán; thường xuyên hơn nhờ Zestimate & content</td>
+                        </tr>
+                        <tr style="outline:2px solid #8eb0ff">
+                            <td><strong>WanderMind</strong></td>
+                            <td>"Tốn thời gian lên lịch mà vẫn không chắc chuyến đi có ổn không"</td>
+                            <td>Kỳ nghỉ đáng giá, không phí tiền/thời gian, an tâm</td>
+                            <td>Blog, group review, Maps + Sheets, hỏi bạn</td>
+                            <td><strong>Episodic theo chuyến (~4–6/năm)</strong>; cao điểm vài ngày trước chuyến</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 02 CORE ACTION & ACTIVE USER -->
+        <section class="block" id="s02">
+            <div class="sec-head">
+                <div class="sec-tag">02</div>
+                <div>
+                    <div class="eyebrow">Bài 2 · <span class="badge day20">Day 20</span></div>
+                    <h2>Core Action & Active User</h2>
+                    <div class="sub">Hành vi nào cho thấy user thực sự nhận được value — và khi nào được tính là
+                        "active".</div>
+                </div>
+            </div>
+            <table class="tbl">
+                <thead>
+                    <tr>
+                        <th style="width:240px">Câu hỏi</th>
+                        <th>Câu trả lời</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>Core job của use case là gì?</th>
+                        <td>Biến một ý định mơ hồ ("muốn đi Đà Nẵng nghỉ ngơi") thành <strong>một lịch trình cụ thể, hợp
+                                lý, dùng được</strong>.</td>
+                    </tr>
+                    <tr>
+                        <th>Core action là gì?</th>
+                        <td><strong>Hoàn thiện một bản lịch trình</strong> = user tạo bản nháp khớp với bối cảnh của
+                            mình → review → thực hiện ít nhất một chỉnh sửa hoặc xác nhận → có plan dùng được (lưu/sao
+                            chép).<br>
+                            <span class="muted small"><strong>First core action</strong> (mốc để tối ưu onboarding):
+                                nhận được <em>bản nháp lịch trình đầu tiên khớp với 3 input tối thiểu</em> — đây là aha
+                                moment "AI thực sự hiểu mình".</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Vì sao action này cho thấy user nhận value?</th>
+                        <td>Một bản nháp khớp bối cảnh = đúng outcome họ tìm: tiết kiệm hàng giờ research và có sự an
+                            tâm "lịch này hợp lý". Việc chỉnh-rồi-giữ chứng minh họ <strong>tin tưởng đủ để biến nó
+                                thành của mình</strong>. Đây không phải "mọi click" — mở app, đăng nhập, xem một màn
+                            hình đều <em>không</em> tính.</td>
+                    </tr>
+                    <tr>
+                        <th>Khi nào action được tính là đã xảy ra?</th>
+                        <td>• <strong>First core action</strong>: khi bản nháp render với ≥3 mục có khung giờ, khớp
+                            duration + party + budget (không tính khi chỉ bấm "Tạo" mà chưa ra lịch).<br>• <strong>Core
+                                action (lặp lại)</strong>: khi user chuyển plan sang trạng thái <em>kept</em> — chấp
+                            nhận / sao chép / lưu sau khi đã review (hoặc đã chỉnh ≥1 lần).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 class="mt24" style="font-size:15px">Định nghĩa Active User</h3>
+            <div class="grid2 mt12">
+                <div class="card warn">
+                    <h4>❌ Không tính là active</h4>
+                    <p>Chỉ mở app · đăng nhập · lướt xem màn hình giới thiệu · bấm "Tạo" nhưng lịch không render. Đây là
+                        vanity signal, không phản ánh value.</p>
+                </div>
+                <div class="card good">
+                    <h4>✅ Tính là active</h4>
+                    <p>Hoàn thành ≥1 core action — tạo & duyệt một bản plan dùng được — trong một <strong>chu kỳ lập kế
+                            hoạch chuyến đi</strong> (planning cohort, tính theo chuyến, không theo ngày).</p>
+                </div>
+            </div>
+            <div class="notice info mt12"><span class="ic">✍</span>
+                <div style="font-size:14px">Một user được tính là active khi <strong>hoàn thành ít nhất một bản lịch
+                        trình đã được duyệt (core action)</strong> trong <strong>một chu kỳ lập kế hoạch chuyến
+                        đi</strong>.</div>
+            </div>
+            <div class="notice warning mt8"><span class="ic">!</span>
+                <div>Vì frequency là episodic, định nghĩa active phải gắn với <em>chu kỳ chuyến đi</em>, không phải
+                    "trong ngày". Một cặp đôi lên xong plan rồi không mở app 2 tháng <strong>vẫn là user khỏe
+                        mạnh</strong>, không phải churn.</div>
+            </div>
+        </section>
+
+        <!-- 03 FREQUENCY & RETENTION METRIC -->
+        <section class="block" id="s03">
+            <div class="sec-head">
+                <div class="sec-tag">03</div>
+                <div>
+                    <div class="eyebrow">Bài 2 (tiếp) · <span class="badge day20">Day 20</span></div>
+                    <h2>Natural Frequency → Retention Metric</h2>
+                    <div class="sub">Chọn nhịp đo theo frequency của use case, không mặc định D1/D7/D30.</div>
+                </div>
+            </div>
+            <table class="tbl">
+                <tbody>
+                    <tr>
+                        <th>Persona & use case</th>
+                        <td>Cặp đôi đi làm 25–35 · "Lên kế hoạch một chuyến đi ngắn ngày tới Đà Nẵng".</td>
+                    </tr>
+                    <tr>
+                        <th>Natural frequency</th>
+                        <td><strong>Episodic / theo chuyến</strong> (~4–6 chuyến/năm; cao điểm vài ngày trước mỗi
+                            chuyến).</td>
+                    </tr>
+                    <tr>
+                        <th>Core action</th>
+                        <td>Hoàn thiện một bản lịch trình đã duyệt (tạo + review + giữ).</td>
+                    </tr>
+                    <tr>
+                        <th>Active user definition</th>
+                        <td>Hoàn thành ≥1 core action trong một chu kỳ lập kế hoạch chuyến đi.</td>
+                    </tr>
+                    <tr>
+                        <th>Retention metric</th>
+                        <td><strong>Trip-cohort retention (cửa sổ 90 ngày):</strong> trong số user đã hoàn thành plan
+                            đầu tiên, % quay lại <em>tạo plan cho một chuyến mới</em> trong 90 ngày.<br>
+                            Bổ trợ (within-cycle / leading): <strong>Plan completion rate</strong> và <strong>số phiên
+                                chỉnh sửa plan trước chuyến</strong>.</td>
+                    </tr>
+                    <tr>
+                        <th>Vì sao metric phù hợp với frequency?</th>
+                        <td>Ép DAU/D7 lên một sản phẩm vốn không cần dùng hằng ngày sẽ <strong>phạt nhầm</strong> một
+                            product khỏe mạnh và đẩy team tới các dark pattern gây nghiện. Đo "quay lại cho chuyến tiếp
+                            theo" mới phản ánh đúng value lặp lại; trong-chuyến thì đo engagement (số lần chỉnh) thay vì
+                            daily login.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="ex mt16">
+                <div class="cap">Khung chọn metric theo frequency (slide Ngày 19):</div>
+                <table class="tbl">
+                    <thead>
+                        <tr>
+                            <th>Natural frequency</th>
+                            <th>Metric cân nhắc</th>
+                            <th>WanderMind?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Daily</td>
+                            <td>DAU, D1/D7/D30, DAU/WAU, DAU/MAU</td>
+                            <td><span class="muted">Không phù hợp — không ép daily</span></td>
+                        </tr>
+                        <tr>
+                            <td>Weekly</td>
+                            <td>WAU, weekly cohort retention</td>
+                            <td><span class="muted">Chỉ ở cao điểm trước chuyến</span></td>
+                        </tr>
+                        <tr>
+                            <td>Monthly</td>
+                            <td>MAU, monthly cohort retention</td>
+                            <td><span class="muted">MAU dùng để theo dõi tổng cầu</span></td>
+                        </tr>
+                        <tr style="outline:2px solid #8eb0ff">
+                            <td><strong>Episodic / theo chuyến</strong></td>
+                            <td><strong>Cohort retention theo cửa sổ phản ánh lần đi tiếp theo</strong> (không ép daily)
+                            </td>
+                            <td><strong>✓ Trip-cohort retention 90 ngày</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="ex mt12">
+                <div class="cap">Đối chiếu cách đi từ use case → cadence → metric (minh họa, không copy):</div>
+                <table class="tbl ex-tbl">
+                    <thead>
+                        <tr>
+                            <th>Framework</th>
+                            <th>Use case</th>
+                            <th>Cadence</th>
+                            <th>Core action</th>
+                            <th>Metric phù hợp</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Duolingo</td>
+                            <td>Học ngoại ngữ theo lộ trình</td>
+                            <td>Daily</td>
+                            <td>Học & duy trì hoạt động</td>
+                            <td>DAU</td>
+                        </tr>
+                        <tr>
+                            <td>Uber</td>
+                            <td>Đặt xe khi cần</td>
+                            <td>Weekly</td>
+                            <td>Hoàn thành chuyến đi</td>
+                            <td>Rides per week</td>
+                        </tr>
+                        <tr style="outline:2px solid #8eb0ff">
+                            <td><strong>WanderMind</strong></td>
+                            <td>Lên kế hoạch chuyến đi ngắn</td>
+                            <td><strong>Episodic / theo chuyến</strong></td>
+                            <td>Hoàn thiện plan đã duyệt</td>
+                            <td><strong>Trip-cohort retention 90 ngày + plan completion rate</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 04 ONBOARDING AUDIT -->
+        <section class="block" id="s04">
+            <div class="sec-head">
+                <div class="sec-tag">04</div>
+                <div>
+                    <div class="eyebrow">Bài 3 · <span class="badge day20">Day 20</span></div>
+                    <h2>Onboarding Audit — Current State (Day 18)</h2>
+                    <div class="sub">Audit flow Ngày 18 thật sự, gắn nhãn friction, đo Time to First Core Action / Time
+                        to Value.</div>
+                </div>
+            </div>
+            <p class="lead">Current-state journey trên prototype Ngày 18:</p>
+            <div class="hflow">
+                <div class="node"><span class="n">1</span>
+                    <h4>T0 Onboarding</h4>
+                    <p>Hero + 3 cap card + 2 switch quyền + 2 CTA</p>
+                </div>
+                <div class="node"><span class="n">2</span>
+                    <h4>T1 Mood</h4>
+                    <p>Chọn 1 trong 4 chip cảm xúc</p>
+                </div>
+                <div class="node"><span class="n">3</span>
+                    <h4>T2 Minimum context</h4>
+                    <p>3 trường bắt buộc: ngày · người · ngân sách</p>
+                </div>
+                <div class="node action"><span class="n">4</span>
+                    <h4>T4 Generate</h4>
+                    <p><strong>First core action</strong>: 2 bản nháp xuất hiện</p>
+                </div>
+                <div class="node value"><span class="n">5</span>
+                    <h4>Aha</h4>
+                    <p>Lịch hợp lý khớp input → first value</p>
+                </div>
+            </div>
+
+            <h3 class="mt24" style="font-size:15px">Friction audit — gắn nhãn từng bước</h3>
+            <table class="tbl">
+                <thead>
+                    <tr>
+                        <th style="width:210px">Bước (Day 18)</th>
+                        <th style="width:120px">Nhãn</th>
+                        <th>Lý do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Hero "AI giúp dựng lịch, không quyết thay bạn" + 3 capability card</td>
+                        <td><span class="lab keep">KEEP</span> <span class="lab simplify">SIMPLIFY</span></td>
+                        <td>Cần cho kỳ vọng & lòng tin, nhưng dài. Gom thành 1 dải trust ngắn, scan được trong 2 giây.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2 switch quyền (Vị trí, Lưu sở thích) ngay màn đầu</td>
+                        <td><span class="lab delay">DELAY</span></td>
+                        <td>Không cần trước first value. Hỏi <em>sau</em> bản nháp đầu tiên, khi user đã thấy lý do.
+                            (Hiện đã mặc định tắt & bỏ qua được — tốt — nhưng vẫn xuất hiện quá sớm.)</td>
+                    </tr>
+                    <tr>
+                        <td>2 CTA ("Bắt đầu bằng một câu" / "Bỏ qua quyền")</td>
+                        <td><span class="lab simplify">SIMPLIFY</span></td>
+                        <td>Hai nút cạnh tranh gây phân vân. Còn một primary CTA rõ ràng.</td>
+                    </tr>
+                    <tr>
+                        <td>T1 Mood — chọn 1 chip</td>
+                        <td><span class="lab keep">KEEP</span></td>
+                        <td>Giá trị thông tin cao, một chạm, rẻ. Có thể gộp vào bước context như tinh chỉnh tùy chọn.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>T2 — 3 trường bắt buộc, nút "Tạo" bị <strong>khóa</strong> tới khi đủ cả 3</td>
+                        <td><span class="lab keep">KEEP</span> <span class="lab simplify">SIMPLIFY</span></td>
+                        <td>Cả 3 dữ kiện đều tác động lớn (đúng theo rationale Day 18), nhưng <strong>cổng khóa</strong>
+                            ngay trước value là điểm rơi cao nhất. Cần smart default để không bao giờ chặn đường tới bản
+                            nháp.</td>
+                    </tr>
+                    <tr>
+                        <td>T4 Generate → 2 variants</td>
+                        <td><span class="lab keep">KEEP</span></td>
+                        <td>Đây chính là first core action. Giữ, nhưng làm aha rõ hơn bằng "evidence of value".</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 class="mt24" style="font-size:15px">Bảng Current State (ước tính từ prototype)</h3>
+            <table class="tbl">
+                <thead>
+                    <tr>
+                        <th>Chỉ số</th>
+                        <th>Current state (Day 18)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Số bước tới first core action</td>
+                        <td>3 màn hình (Onboarding → Mood → Context) trước khi Generate</td>
+                    </tr>
+                    <tr>
+                        <td>Số lựa chọn/trường phải nhập</td>
+                        <td>4 (1 mood + 3 trường bắt buộc) — nút Generate bị khóa tới khi đủ</td>
+                    </tr>
+                    <tr>
+                        <td>Số permission phải cấp</td>
+                        <td>0 bắt buộc (switch mặc định tắt, bỏ qua được) — nhưng <em>được trình bày</em> trước value
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Time to First Core Action (ước tính)</td>
+                        <td><strong>~60–90 giây</strong> (đọc onboarding + 4 lựa chọn + 2 nút)</td>
+                    </tr>
+                    <tr>
+                        <td>Time to Value (ước tính)</td>
+                        <td><strong>~75–100 giây</strong> (bản nháp đầu tiên hiển thị)</td>
+                    </tr>
+                    <tr>
+                        <td>Điểm drop-off khả năng cao nhất</td>
+                        <td>Cổng "3 trường tối thiểu" với nút Generate bị khóa — cảm giác như điền form ngay trước khi
+                            thấy value</td>
+                    </tr>
+                    <tr>
+                        <td>Recovery flow Ngày 18 được giữ</td>
+                        <td>T6 (lịch quá dày) và T7 (dữ liệu lỗi thời) — giữ nguyên, có đường quay lại journey</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="notice warning mt12"><span class="ic">!</span>
+                <div>Đây là <strong>ước tính từ prototype</strong>, chưa có dữ liệu tracking thật. Các con số dùng để
+                    định hướng redesign, sẽ được thay bằng số đo thật khi tracking (mục 11) đi vào hoạt động.</div>
+            </div>
+        </section>
+
+        <!-- 05 REDESIGNED ONBOARDING (interactive) -->
+        <section class="block" id="s05">
+            <div class="sec-head">
+                <div class="sec-tag" style="background:linear-gradient(135deg,var(--success),var(--teal))">05</div>
+                <div>
+                    <div class="eyebrow">Bài 3 · Prototype được chỉnh sửa · <span class="badge day20">Day 20</span>
+                    </div>
+                    <h2>Redesigned Onboarding → First Core Action</h2>
+                    <div class="sub">Bản tương tác chạy được: đưa user tới bản nháp đầu tiên trong 1 chạm, dời
+                        permission ra sau, thêm evidence of value.</div>
+                </div>
+            </div>
+            <p class="lead">Hành trình mục tiêu (slide Ngày 19):</p>
+            <div class="hflow">
+                <div class="node"><span class="n">1</span>
+                    <h4>Vào sản phẩm</h4>
+                    <p>Một dòng value prop</p>
+                </div>
+                <div class="node"><span class="n">2</span>
+                    <h4>Hiểu value</h4>
+                    <p>1 dải trust ngắn</p>
+                </div>
+                <div class="node"><span class="n">3</span>
+                    <h4>Minimum setup</h4>
+                    <p>Smart default, không khóa</p>
+                </div>
+                <div class="node"><span class="n">4</span>
+                    <h4>Hành vi thật</h4>
+                    <p>"Tạo bản nháp ngay"</p>
+                </div>
+                <div class="node action"><span class="n">5</span>
+                    <h4>First core action</h4>
+                    <p>Bản nháp đầu tiên</p>
+                </div>
+                <div class="node value"><span class="n">6</span>
+                    <h4>Evidence of value</h4>
+                    <p>Chip "khớp với…" + lý do</p>
+                </div>
+                <div class="node value"><span class="n">7</span>
+                    <h4>Aha / first value</h4>
+                    <p>Lịch Day 1 có thể chỉnh ngay</p>
+                </div>
+                <div class="node"><span class="n">8</span>
+                    <h4>Bước tiếp theo</h4>
+                    <p>Chỉnh · xem PA2 · (rồi mới) hỏi quyền</p>
+                </div>
+            </div>
+
+            <div class="demo-wrap">
+                <div class="demo-head">
+                    <div><strong style="font-size:13px">▶ Redesigned onboarding (After)</strong>
+                        <div class="muted small">Bấm để đi qua flow tối ưu</div>
+                    </div>
+                    <div class="ttv">
+                        <div class="before"><span class="muted">TTV Before</span><b>~85s</b></div>
+                        <div class="after"><span class="muted">TTV After</span><b id="ttvNow">~18s</b></div>
+                    </div>
+                </div>
+                <div class="demo-screen">
+                    <div class="stepdots"><span id="d0" class="on"></span><span id="d1"></span><span id="d2"></span>
+                    </div>
+
+                    <!-- R0: value prop -->
+                    <div class="dstate active" id="r0">
+                        <div class="hero">
+                            <div class="eyebrow">WanderMind</div>
+                            <h3>Có lịch trình Đà Nẵng hợp lý trong 1 chạm.</h3>
+                            <p class="muted" style="margin:0">AI dựng bản nháp 3N2Đ khớp với bạn — bạn xem và chỉnh,
+                                không phải điền form dài.</p>
+                            <div class="trust">
+                                <span>🧭 AI dựng & chỉnh lịch</span><span>🔎 Hỏi khi đoán sai có hại</span><span>🛑
+                                    Không booking / thanh toán</span>
+                            </div>
+                        </div>
+                        <div class="row mt16">
+                            <button class="btn primary" onclick="goR(1)">Tạo bản nháp trong 1 chạm →</button>
+                            <button class="btn ghost" onclick="skipAll()">Bỏ qua hết, để AI tự đoán</button>
+                        </div>
+                        <div class="notice info mt12"><span class="ic">↓</span>
+                            <div><strong>Thay đổi vs Day 18:</strong> gom 3 capability card thành 1 dải trust; bỏ màn
+                                hỏi quyền ở đầu (DELAY); còn một primary CTA.</div>
+                        </div>
+                    </div>
+
+                    <!-- R1: minimum setup with smart defaults -->
+                    <div class="dstate" id="r1">
+                        <div class="space">
+                            <div>
+                                <div class="eyebrow">Minimum setup · đã điền sẵn mặc định</div>
+                                <h3 style="font-size:17px;margin:4px 0">Đúng vậy chưa? Chỉnh nếu cần — hoặc tạo ngay
+                                </h3>
+                            </div><span class="badge act">Không bắt buộc chỉnh</span>
+                        </div>
+                        <div class="small mt12"><strong>Phong cách</strong></div>
+                        <div class="chips" data-key="mood"><button class="chip def selected" data-v="🏖 Biển & nắng">🏖
+                                Biển & nắng</button><button class="chip" data-v="🍜 Ăn ngon, đi nhẹ">🍜 Ăn ngon, đi
+                                nhẹ</button><button class="chip" data-v="🌿 Nghỉ dưỡng yên tĩnh">🌿 Nghỉ dưỡng yên
+                                tĩnh</button></div>
+                        <div class="small mt8"><strong>Thời lượng</strong></div>
+                        <div class="chips" data-key="days"><button class="chip" data-v="2N1Đ">2N1Đ</button><button
+                                class="chip def selected" data-v="3N2Đ">3N2Đ</button><button class="chip"
+                                data-v="4N3Đ">4N3Đ</button></div>
+                        <div class="small mt8"><strong>Người đi cùng</strong></div>
+                        <div class="chips" data-key="party"><button class="chip" data-v="Một mình">Một
+                                mình</button><button class="chip def selected" data-v="Cặp đôi">Cặp đôi</button><button
+                                class="chip" data-v="Gia đình">Gia đình</button></div>
+                        <div class="small mt8"><strong>Ngân sách/người</strong></div>
+                        <div class="chips" data-key="budget"><button class="chip" data-v="Dưới 4 triệu">Dưới 4
+                                triệu</button><button class="chip def selected" data-v="4–7 triệu">4–7
+                                triệu</button><button class="chip" data-v="Trên 7 triệu">Trên 7 triệu</button></div>
+                        <div class="row mt16"><button class="btn primary" onclick="goR(2)">Tạo bản nháp ngay
+                                →</button><button class="btn secondary smallbtn" onclick="goR(0)">← Quay lại</button>
+                        </div>
+                        <div class="notice success mt12"><span class="ic">✓</span>
+                            <div><strong>Thay đổi vs Day 18:</strong> mọi trường đã có <em>smart default</em> khớp
+                                persona phổ biến → nút "Tạo" <strong>không bao giờ bị khóa</strong>. User chấp nhận mặc
+                                định trong 1 chạm, tinh chỉnh là tùy chọn sau first value.</div>
+                        </div>
+                    </div>
+
+                    <!-- R2: first core action + evidence -->
+                    <div class="dstate" id="r2">
+                        <div class="space">
+                            <div>
+                                <div class="eyebrow">First core action ✓ · first value</div>
+                                <h3 style="font-size:17px;margin:4px 0">Bản nháp Đà Nẵng của bạn đã sẵn sàng</h3>
+                            </div><span class="badge info">Bản nháp · chưa đặt gì</span>
+                        </div>
+                        <div class="evidence" id="evi"></div>
+                        <div class="notice info mt6"><span class="ic">→</span>
+                            <div id="why"><strong>Vì sao lịch này:</strong> khớp "biển & nắng" + ngân sách 4–7 triệu,
+                                nhịp thoải mái cho cặp đôi, gom điểm gần nhau để bớt di chuyển.</div>
+                        </div>
+                        <div class="itin">
+                            <div class="it">
+                                <div class="t">08:30</div>
+                                <div>
+                                    <h5>Biển Mỹ Khê</h5>
+                                    <p>Tắm biển & ăn sáng ven biển · 2 giờ</p>
+                                </div><span class="tr">gần KS</span>
+                            </div>
+                            <div class="it">
+                                <div class="t">11:00</div>
+                                <div>
+                                    <h5>Cà phê view biển</h5>
+                                    <p>Nghỉ ngơi · 1 giờ</p>
+                                </div><span class="tr">6 phút</span>
+                            </div>
+                            <div class="it">
+                                <div class="t">15:30</div>
+                                <div>
+                                    <h5>Bán đảo Sơn Trà</h5>
+                                    <p>Ngắm cảnh chiều · 2 giờ</p>
+                                </div><span class="tr">15 phút</span>
+                            </div>
+                            <div class="it">
+                                <div class="t">19:00</div>
+                                <div>
+                                    <h5>Hải sản Mân Thái</h5>
+                                    <p>Ăn tối · 1.5 giờ</p>
+                                </div><span class="tr">10 phút</span>
+                            </div>
+                        </div>
+                        <div class="row mt12">
+                            <button class="btn primary smallbtn"
+                                onclick="toast('Đã lưu bản nháp. Đây là core action — plan chuyển sang trạng thái kept.')">Dùng
+                                plan này</button>
+                            <button class="btn secondary smallbtn"
+                                onclick="toast('Đang mở phương án 2 (Tiết kiệm) để so sánh…')">Xem phương án 2</button>
+                            <button class="btn secondary smallbtn"
+                                onclick="toast('Mở chế độ chỉnh: kéo/bỏ điểm, đổi giờ.')">Chỉnh nhẹ</button>
+                        </div>
+                        <div class="notice warning mt12" id="permAsk"><span class="ic">📍</span>
+                            <div><strong>Giờ mới hỏi quyền (đã DELAY):</strong> bật vị trí để ước tính quãng đường chính
+                                xác hơn? <button class="btn ghost smallbtn"
+                                    onclick="toast('Đã bật vị trí cho phiên này. Có thể tắt bất kỳ lúc nào.')">Bật (tùy
+                                    chọn)</button> <button class="btn ghost smallbtn"
+                                    onclick="document.getElementById('permAsk').style.display='none'">Để sau</button>
+                            </div>
+                        </div>
+                        <div class="row mt12"><button class="btn secondary smallbtn" onclick="goR(0)">↻ Chạy lại
+                                flow</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="notice purple mt16"><span class="ic">🛠</span>
+                <div><strong>4 thay đổi cốt lõi trên prototype:</strong> (1) <strong>Smart default</strong> để nút Tạo
+                    không bao giờ bị khóa — Simplify cổng 3-trường; (2) <strong>Dời permission ra sau first
+                        value</strong> — Delay; (3) gộp mood vào setup, gom trust 3-card → 1 dải — Simplify; (4) thêm
+                    <strong>evidence of value</strong> (chip "khớp với…" + lý do) ngay tại bản nháp để aha sắc hơn. T6 &
+                    T7 recovery của Day 18 được giữ nguyên ở sau core action.
+                </div>
+            </div>
+        </section>
+
+        <!-- 06 BEFORE/AFTER & RECOVERY -->
+        <section class="block" id="s06">
+            <div class="sec-head">
+                <div class="sec-tag">06</div>
+                <div>
+                    <div class="eyebrow">Bài 3 · <span class="badge day20">Day 20</span></div>
+                    <h2>Before / After & Recovery Path</h2>
+                    <div class="sub">Thay đổi cụ thể trên prototype, không chỉ "flow mới dễ hơn".</div>
+                </div>
+            </div>
+            <table class="tbl">
+                <thead>
+                    <tr>
+                        <th>Tiêu chí</th>
+                        <th>Before (Day 18)</th>
+                        <th>After (Day 20)</th>
+                        <th>Vì sao thay đổi?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Số bước tới core action</td>
+                        <td>3 màn + ~5 thao tác</td>
+                        <td><strong>1 màn setup + 1 chạm</strong> (chấp nhận mặc định)</td>
+                        <td>Smart default + dời permission</td>
+                    </tr>
+                    <tr>
+                        <td>Số trường phải nhập</td>
+                        <td>4 lựa chọn, cổng bị khóa</td>
+                        <td><strong>0 bắt buộc</strong> (đã điền sẵn), chỉnh là tùy chọn</td>
+                        <td>Bỏ cổng khóa (Simplify)</td>
+                    </tr>
+                    <tr>
+                        <td>Permission trước core action</td>
+                        <td>0 bắt buộc nhưng hiển thị ở đầu</td>
+                        <td><strong>0, dời ra sau first value</strong></td>
+                        <td>Delay — hỏi đúng thời điểm</td>
+                    </tr>
+                    <tr>
+                        <td>Time to First Core Action</td>
+                        <td>~60–90s</td>
+                        <td><strong>~10–20s</strong></td>
+                        <td>Ít cổng, mặc định thông minh</td>
+                    </tr>
+                    <tr>
+                        <td>Time to Value</td>
+                        <td>~75–100s</td>
+                        <td><strong>~20–30s</strong></td>
+                        <td>Evidence of value hiện ngay</td>
+                    </tr>
+                    <tr>
+                        <td>Điểm drop-off chính</td>
+                        <td>Cổng 3-trường bị khóa</td>
+                        <td>Giảm mạnh; tinh chỉnh nằm <em>sau</em> value</td>
+                        <td>Không chặn đường tới bản nháp</td>
+                    </tr>
+                    <tr>
+                        <td>Evidence of value</td>
+                        <td>Ngầm (chỉ hiện variant)</td>
+                        <td><strong>Tường minh:</strong> chip "khớp với…" + lý do</td>
+                        <td>Làm aha moment rõ ràng</td>
+                    </tr>
+                    <tr>
+                        <td>Recovery path</td>
+                        <td>T6, T7 (sau plan)</td>
+                        <td>Giữ T6, T7 + thêm <strong>recovery thiếu dữ liệu</strong> ngay onboarding</td>
+                        <td>Mọi nhánh đều quay về core action</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 class="mt24" style="font-size:15px">Recovery Path đã thiết kế</h3>
+            <div class="grid2 mt12">
+                <div class="card">
+                    <h4>🆕 User chưa đủ dữ liệu (mới thêm)</h4>
+                    <p>Bấm "Bỏ qua hết, để AI tự đoán" → AI dùng smart default, <strong>đánh dấu rõ các giả
+                            định</strong> và cho sửa 1 chạm ngay trên bản nháp. Không dừng ở màn trống/lỗi.</p>
+                </div>
+                <div class="card">
+                    <h4>📍 User từ chối permission</h4>
+                    <p>Permission được hỏi <em>sau</em> first value và luôn tùy chọn. Từ chối → vẫn chạy bằng dữ liệu
+                        nhập tay, chỉ mất phần ước tính quãng đường chính xác.</p>
+                </div>
+                <div class="card">
+                    <h4>🗺 Kết quả đầu chưa hợp (giữ từ T6)</h4>
+                    <p>Lịch quá dày → user chỉ ra loại lỗi cụ thể → AI xác nhận → sửa → cho hoàn tác → tiếp tục journey.
+                    </p>
+                </div>
+                <div class="card">
+                    <h4>🌇 Dữ liệu lỗi thời (giữ từ T7)</h4>
+                    <p>AI gắn cờ độ tin cậy thấp → kiểm tra nguồn → loại đề xuất không đáng tin → đưa phương án thay thế
+                        giữ nguyên khung giờ.</p>
+                </div>
+            </div>
+            <div class="notice success mt12"><span class="ic">✓</span>
+                <div>Recovery không kết thúc ở màn lỗi — mọi nhánh đều đưa user <strong>quay lại journey tới core
+                        action</strong> (một bản plan dùng được).</div>
+            </div>
+        </section>
+
+        <!-- 07 MEASUREMENT LADDER -->
+        <section class="block" id="s07">
+            <div class="sec-head">
+                <div class="sec-tag">07</div>
+                <div>
+                    <div class="eyebrow">Bài 4 · <span class="badge day20">Day 20</span></div>
+                    <h2>Measurement Ladder</h2>
+                    <div class="sub">Chỉ chọn metric trả lời được câu hỏi của sản phẩm. Pill mờ-gạch = cố tình không
+                        dùng làm metric chính.</div>
+                </div>
+            </div>
+            <div class="ladder">
+                <div class="rung">
+                    <div>
+                        <div class="lvl">Marketing / Traffic</div><small>Người lạ biết tới sản phẩm</small>
+                    </div>
+                    <div class="mets"><span class="pill on">Landing visits</span><span class="pill on">Nguồn
+                            (source)</span></div>
+                </div>
+                <div class="rung">
+                    <div>
+                        <div class="lvl">Visitor</div><small>Bắt đầu phiên onboarding</small>
+                    </div>
+                    <div class="mets"><span class="pill on">onboarding_started</span><span class="pill">New users</span>
+                    </div>
+                </div>
+                <div class="rung">
+                    <div>
+                        <div class="lvl">Activation</div><small>Chạm tới first core action</small>
+                    </div>
+                    <div class="mets"><span class="pill on">Activation Rate</span><span class="pill on">Time to
+                            Value</span></div>
+                </div>
+                <div class="rung">
+                    <div>
+                        <div class="lvl">Core Action</div><small>Hoàn thiện plan đã duyệt</small>
+                    </div>
+                    <div class="mets"><span class="pill on">Plans completed</span><span class="pill on">Plan completion
+                            rate</span><span class="pill">Edits / plan</span></div>
+                </div>
+                <div class="rung">
+                    <div>
+                        <div class="lvl">Retention</div><small>Quay lại cho chuyến tiếp theo</small>
+                    </div>
+                    <div class="mets"><span class="pill on">Trip-cohort retention 90d</span><span class="pill off">D1 /
+                            D7 Retention</span><span class="pill">Churn theo mùa</span></div>
+                </div>
+                <div class="rung">
+                    <div>
+                        <div class="lvl">Engagement / Stickiness</div><small>Mức độ tương tác trong chu kỳ</small>
+                    </div>
+                    <div class="mets"><span class="pill on">Edits per plan</span><span class="pill on">Sessions /
+                            planning cycle</span><span class="pill off">DAU/MAU stickiness</span></div>
+                </div>
+                <div class="rung">
+                    <div>
+                        <div class="lvl">Business <span class="muted">(ngoài scope lát cắt)</span></div><small>Đặt chỗ ở
+                            tương lai qua affiliate</small>
+                    </div>
+                    <div class="mets"><span class="pill">CAC</span><span class="pill">LTV</span><span
+                            class="pill">Affiliate handoff conv.</span></div>
+                </div>
+            </div>
+            <div class="notice warning mt16"><span class="ic">⚠</span>
+                <div><strong>Vì sao gạch DAU/MAU & D1/D7?</strong> Với use case episodic, chúng tạo tín hiệu sai (một
+                    product khỏe vẫn có DAU thấp). Giữ lại để <em>quan sát ngữ cảnh</em>, nhưng <strong>không dùng làm
+                        thước đo sức khỏe chính</strong>.</div>
+            </div>
+        </section>
+
+        <!-- 08 NORTH STAR -->
+        <section class="block" id="s08">
+            <div class="sec-head">
+                <div class="sec-tag">08</div>
+                <div>
+                    <div class="eyebrow">Bài 4 · <span class="badge day20">Day 20</span></div>
+                    <h2>North Star Metric & Input Metrics</h2>
+                    <div class="sub">Một chỉ số cốt lõi phản ánh value, là leading indicator, không phải vanity.</div>
+                </div>
+            </div>
+            <div class="chain hl mt8" style="max-width:560px">
+                <div class="node"><strong>The Work</strong><span>Tối ưu onboarding, chất lượng gợi ý, nurture theo
+                        mùa</span></div>
+                <div class="arr">↓</div>
+                <div class="node"><strong>Input Metrics (≤3)</strong><span>Activation rate · Plan completion rate ·
+                        Trip-cohort return rate</span></div>
+                <div class="arr">↓</div>
+                <div class="node key"><strong>★ North Star Metric</strong><span>Số chuyến đi được lên kế hoạch hoàn
+                        chỉnh (completed itineraries) mỗi tháng</span></div>
+                <div class="arr">↓</div>
+                <div class="node"><strong>Mid/Long-term results</strong><span>Nhiều chuyến đi tự tin hơn · truyền miệng
+                        · (tương lai) doanh thu affiliate booking</span></div>
+            </div>
+            <table class="tbl mt16">
+                <thead>
+                    <tr>
+                        <th style="width:160px">Thành phần</th>
+                        <th>Nội dung</th>
+                        <th style="width:130px">Lead / Lag</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>★ North Star</strong></td>
+                        <td><strong>Monthly Completed Plans</strong> — số bản lịch trình đạt trạng thái <em>kept</em>
+                            (đã duyệt + giữ) mỗi tháng. Thể hiện value (một plan dùng được), dễ hiểu, đo được, hành động
+                            được; không phải vanity.</td>
+                        <td><span class="badge stop">Lagging</span></td>
+                    </tr>
+                    <tr>
+                        <td>Input #1</td>
+                        <td><strong>Activation rate</strong> = % user mới chạm first core action (bản nháp đầu).
+                            Onboarding tốt hơn → đẩy NSM.</td>
+                        <td><span class="badge act">Leading</span></td>
+                    </tr>
+                    <tr>
+                        <td>Input #2</td>
+                        <td><strong>Plan completion rate</strong> = % bản nháp trở thành plan kept. Chất lượng gợi ý &
+                            chỉnh sửa tốt hơn → đẩy NSM.</td>
+                        <td><span class="badge act">Leading</span></td>
+                    </tr>
+                    <tr>
+                        <td>Input #3</td>
+                        <td><strong>Trip-cohort return rate (90d)</strong> = % user quay lại lên plan cho chuyến mới.
+                            Quyết định NSM lặp lại theo thời gian.</td>
+                        <td><span class="badge act">Leading</span></td>
+                    </tr>
+                    <tr>
+                        <td>Kết quả trung/dài hạn</td>
+                        <td>Nhiều chuyến đi được lên kế hoạch tự tin → truyền miệng & quay lại; customer value = bớt
+                            stress, chuyến đi đáng giá hơn; (tương lai) chuyển đổi affiliate booking.</td>
+                        <td><span class="badge stop">Lagging</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="notice danger mt16"><span class="ic">⚖</span>
+                <div><strong>Trade-off cần theo dõi:</strong> Đẩy "Completed Plans" lên bằng cách auto-generate và nài
+                    user bấm "Dùng plan này" có thể <strong>thổi phồng NSM bằng các plan kém chất lượng user không thực
+                        sự dùng</strong>. → Cần một guardrail chất lượng: tỉ lệ plan được <em>sao chép/xuất ra thực
+                        tế</em> hoặc được <em>quay lại xem</em> trước chuyến, và khảo sát "plan này có hữu ích?". (Giống
+                    ví dụ tăng vị trí quảng cáo: tăng ad revenue nhưng giảm engagement.)</div>
+            </div>
+        </section>
+
+        <!-- 09 NATURE VS NURTURE -->
+        <section class="block" id="s09">
+            <div class="sec-head">
+                <div class="sec-tag">09</div>
+                <div>
+                    <div class="eyebrow">Bài 5 · <span class="badge day20">Day 20</span></div>
+                    <h2>Nature vs Nurture</h2>
+                    <div class="sub">Nurture nuôi và khuếch đại nhịp tự nhiên — không tạo nhu cầu từ số 0.</div>
+                </div>
+            </div>
+            <table class="tbl">
+                <tbody>
+                    <tr>
+                        <th>Natural frequency của use case</th>
+                        <td>Episodic / theo chuyến (~4–6/năm), cao điểm vài ngày trước mỗi chuyến.</td>
+                    </tr>
+                    <tr>
+                        <th>Internal trigger</th>
+                        <td>Cảm giác "muốn đi đâu đó cho đổi gió" / lo lắng "sắp tới kỳ nghỉ mà chưa có kế hoạch" / FOMO
+                            khi thấy bạn bè đăng ảnh đi chơi.</td>
+                    </tr>
+                    <tr>
+                        <th>External trigger hiện có</th>
+                        <td>Lịch lễ / cuối tuần dài tới gần · vừa nhận lương/thưởng · ảnh chuyến đi của bạn bè · quảng
+                            cáo điểm đến.</td>
+                    </tr>
+                    <tr>
+                        <th>Một hoạt động nurture phù hợp</th>
+                        <td><strong>Notification theo dịp (trigger-based):</strong> trước cuối tuần dài/lễ ~5 ngày → "Lễ
+                            2/9 sắp tới — lên nhanh một plan Đà Nẵng?". Kèm <strong>content nhẹ</strong> ("đi đâu cuối
+                            tuần này") để giữ hiện diện <em>mà không giả vờ là hành vi hằng ngày</em>.</td>
+                    </tr>
+                    <tr>
+                        <th>Vì sao nurture không quá dày / quá thưa?</th>
+                        <td><strong>Quá dày</strong> (push hằng ngày) trên sản phẩm episodic → phiền, gây churn & mute.
+                            <strong>Quá thưa</strong> → bị quên trước chuyến tiếp theo. Cadence đúng = bám trigger thật
+                            (lịch lễ, ~theo quý) + content theo mùa rất nhẹ.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Metric theo dõi tác động</th>
+                        <td>Tỉ lệ <em>notification → quay lại lên plan</em> theo từng trigger · reactivation rate quanh
+                            dịp lễ · (guardrail) tỉ lệ mute/unsubscribe.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="notice info mt16"><span class="ic">🏠</span>
+                <div><strong>Bài học từ Zillow áp cho WanderMind:</strong> core use case (lên kế hoạch chuyến đi) xảy ra
+                    thưa. Như Zestimate/content của Zillow tạo điểm chạm thường xuyên hơn quanh một quyết định hiếm,
+                    WanderMind dùng <strong>content cảm hứng theo mùa</strong> ("gợi ý điểm đến cuối tuần") để hiện diện
+                    thường xuyên hơn — <em>nhưng không giả định user sẽ lên kế hoạch đi chơi mỗi ngày</em>.</div>
+            </div>
+        </section>
+
+        <!-- 10 HOOK REVIEW -->
+        <section class="block" id="s10">
+            <div class="sec-head">
+                <div class="sec-tag" style="background:linear-gradient(135deg,var(--purple),var(--primary))">10</div>
+                <div>
+                    <div class="eyebrow">Bài 5 · <span class="badge day20">Day 20</span></div>
+                    <h2>Hook Model Review</h2>
+                    <div class="sub">Chỉ thiết kế habit sau khi đã hiểu natural frequency — và trung thực về việc
+                        nên/không nên ép habit.</div>
+                </div>
+            </div>
+            <div class="notice purple"><span class="ic">⚠</span>
+                <div><strong>Kiểm tra trước khi điền Hook (14.1):</strong> core action "lên kế hoạch một chuyến đi" xảy
+                    ra <em>thưa hơn weekly</em> → <strong>không ép thành habit hằng ngày</strong>. Habit zone thực tế
+                    nằm ở một <strong>hành vi lân cận có frequency cao hơn</strong>: "mỗi khi nảy ra ý định đi đâu đó,
+                    mở WanderMind đầu tiên" (bắt ý tưởng + lướt cảm hứng). Phần planning nặng vẫn giữ nhịp episodic.
+                </div>
+            </div>
+            <table class="tbl mt16">
+                <thead>
+                    <tr>
+                        <th style="width:180px">Thành phần</th>
+                        <th>Câu trả lời</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>Why Habit?</th>
+                        <td>Để WanderMind là <strong>top-of-mind</strong> khi user chớm có ý định đi chơi (thay vì tản
+                            mát qua blog/group). Business: tăng khả năng quay lại đúng lúc một chuyến mới hình thành.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Intended Behavior</th>
+                        <td>Khi cảm giác "muốn đi đâu đó" xuất hiện → <strong>mở WanderMind để biến ý định thành một bản
+                                nháp / lưu ý tưởng</strong>.</td>
+                    </tr>
+                    <tr>
+                        <th>Frequency & Utility</th>
+                        <td>Tần suất <em>nảy ý tưởng</em> cao hơn tần suất <em>thực sự đi</em> (người ta mơ mộng về
+                            chuyến đi khá thường xuyên); perceived utility cao (tiết kiệm hàng giờ). Đủ cho một loop
+                            <strong>nhẹ</strong> quanh bắt-ý-tưởng + lập kế hoạch, không phải streak hằng ngày.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Internal Trigger</th>
+                        <td>5 Whys → 3 ứng viên: (a) chán/áp lực muốn thoát routine; (b) lo "chưa có kế hoạch cho kỳ
+                            nghỉ tới"; (c) FOMO thấy người khác đi. <strong>Thường xuyên nhất = (a)</strong> cảm giác
+                            "muốn đổi gió".</td>
+                    </tr>
+                    <tr>
+                        <th>External Trigger</th>
+                        <td>Owned: nhắc về plan đã lưu / "đi đâu cuối tuần?". Relationship/earned: bạn bè chia sẻ một
+                            plan. Paid: quảng cáo điểm đến quanh dịp lễ. Xuất hiện đúng nơi: màn hình chính điện thoại
+                            quanh chiều thứ Sáu & trước dịp lễ.</td>
+                    </tr>
+                    <tr>
+                        <th>Action</th>
+                        <td>Hành vi đơn giản nhất để nhận reward: <strong>mở → 1 chạm chọn mood/điểm đến → thấy bản
+                                nháp</strong>. (Đếm bước: sau internal trigger chỉ còn ~1–2 chạm tới outcome nhờ
+                            redesign mục 05.)</td>
+                    </tr>
+                    <tr>
+                        <th>Motivation</th>
+                        <td>Muốn một chuyến đi đáng giá & bớt lo quyết định sai; tò mò "AI gợi ý gì cho mình".</td>
+                    </tr>
+                    <tr>
+                        <th>Ability (rào cản)</th>
+                        <td><strong>Time</strong> (form dài) · <strong>Brain cycles</strong> (quá nhiều lựa chọn) ·
+                            <strong>Non-routine</strong> (chưa quen). 3 cách test làm dễ hơn: ① smart default + 1-chạm
+                            generate; ② gợi ý "đi đâu cuối tuần?" một chạm; ③ không cần đăng nhập cho bản nháp đầu
+                            (login chỉ để lưu).
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Variable Reward</th>
+                        <td>Chủ yếu <strong>The Hunt</strong> (khám phá một lịch trình bất ngờ hợp gu + gợi ý "điểm ẩn")
+                            và một phần <strong>The Self</strong> (tiến bộ: ý tưởng lộn xộn → một plan cụ thể, tự tin).
+                            Reward phục vụ core action (một plan tốt), không phải gamification gắn thêm.</td>
+                    </tr>
+                    <tr>
+                        <th>Investment</th>
+                        <td>User để lại: sở thích, các chỉnh sửa, plan đã lưu, lịch sử chuyến đi → cá nhân hóa bản nháp
+                            lần sau (khớp hơn), thành <strong>template tái dùng</strong>, và "load" trigger kế tiếp (lưu
+                            plan sau chuyến → nhắc cho chuyến sau).</td>
+                    </tr>
+                    <tr>
+                        <th>Next Trigger</th>
+                        <td>Investment (plan đã lưu + lịch sử) → external trigger kế tiếp xuất hiện ở <strong>lần nảy ý
+                                tưởng / dịp lễ kế tiếp</strong> (cách nhau tuần–tháng, trung thực với nhịp episodic),
+                            không phải ngày hôm sau.</td>
+                    </tr>
+                    <tr>
+                        <th>User Impact (14.6)</th>
+                        <td>Có lợi thật: giảm stress, chuyến đi tốt hơn. Tránh dark pattern: <strong>không streak/đếm
+                                ngày giả</strong> trên sản phẩm episodic; notification gắn trigger thật (lịch lễ) chứ
+                            không FOMO bịa; mute dễ dàng. Nhóm sẵn sàng tự dùng cơ chế này.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <h3 class="mt24" style="font-size:15px">Hook flow trên prototype (loop nhẹ)</h3>
+            <div class="hook">
+                <div class="hstep"><span class="k">Trigger</span>
+                    <h4>Internal: "muốn đổi gió"<br>External: nhắc dịp lễ</h4>
+                    <p>Xuất hiện ở màn hình chính quanh thứ Sáu / trước lễ.</p>
+                </div>
+                <div class="hstep"><span class="k">Action</span>
+                    <h4>Mở → 1 chạm → bản nháp</h4>
+                    <p>Smart default, không login, không form dài (redesign mục 05).</p>
+                </div>
+                <div class="hstep"><span class="k">Variable Reward</span>
+                    <h4>The Hunt + The Self</h4>
+                    <p>Lịch hợp gu bất ngờ + cảm giác "đã có plan, an tâm".</p>
+                </div>
+                <div class="hstep"><span class="k">Investment</span>
+                    <h4>Lưu plan & sở thích</h4>
+                    <p>Cá nhân hóa lần sau + load trigger cho chuyến kế tiếp.</p>
+                </div>
+            </div>
+            <div class="notice success mt16"><span class="ic">✓</span>
+                <div><strong>Tự kiểm tra trung thực:</strong> nếu câu trả lời cho "đủ frequency để thành habit?" là
+                    <em>không</em> cho hành vi core, ta <strong>không ép một habit loop giả tạo</strong> — mà quay lại
+                    Nature vs Nurture (mục 09) và chọn tác động theo mùa. Hook ở trên chỉ áp cho hành vi
+                    <em>bắt-ý-tưởng</em> tần suất cao hơn, không ép "đi du lịch mỗi ngày".
+                </div>
+            </div>
+        </section>
+
+        <!-- 11 TRACKING REQUIREMENT -->
+        <section class="block" id="s11">
+            <div class="sec-head">
+                <div class="sec-tag">11</div>
+                <div>
+                    <div class="eyebrow">Bài 6 · <span class="badge day20">Day 20</span></div>
+                    <h2>Metric Tracking Requirement</h2>
+                    <div class="sub">Chuyển các metric đã chọn (Bài 2 & 4) thành yêu cầu tracking. Không tạo metric mới.
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="font-size:15px">16 · Bảng định nghĩa metric</h3>
+            <table class="tbl">
+                <thead>
+                    <tr>
+                        <th>Tên metric</th>
+                        <th>Câu hỏi cần trả lời</th>
+                        <th>Định nghĩa / công thức</th>
+                        <th>Window</th>
+                        <th>Segment</th>
+                        <th>Event cần có</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Activation Rate</strong></td>
+                        <td>Onboarding có đưa user tới value không?</td>
+                        <td>users có <code>plan_generated</code> đầu / users có <code>onboarding_started</code></td>
+                        <td>Theo cohort ngày</td>
+                        <td>Persona, nguồn</td>
+                        <td>onboarding_started, plan_generated</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Time to Value</strong></td>
+                        <td>Mất bao lâu để thấy value?</td>
+                        <td>median( t(plan_generated) − t(onboarding_started) )</td>
+                        <td>Theo phiên</td>
+                        <td>Persona, thiết bị</td>
+                        <td>onboarding_started, plan_generated</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Plan Completion Rate</strong></td>
+                        <td>Bản nháp có thành plan dùng được không?</td>
+                        <td>plan_kept / plan_generated</td>
+                        <td>Theo phiên</td>
+                        <td>Phong cách plan</td>
+                        <td>plan_generated, plan_kept</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Trip-cohort Retention 90d</strong></td>
+                        <td>User có quay lại cho chuyến sau không?</td>
+                        <td>users có <code>return_planning_session</code> trong 90 ngày / users activated</td>
+                        <td>90 ngày</td>
+                        <td>Persona</td>
+                        <td>plan_kept, return_planning_session</td>
+                    </tr>
+                    <tr>
+                        <td><strong>★ Monthly Completed Plans (NSM)</strong></td>
+                        <td>Sản phẩm tạo bao nhiêu value/tháng?</td>
+                        <td>count( plan_kept ) theo tháng</td>
+                        <td>Monthly</td>
+                        <td>Persona, điểm đến</td>
+                        <td>plan_kept</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 class="mt24" style="font-size:15px">17 · Bảng yêu cầu tracking event</h3>
+            <table class="tbl">
+                <thead>
+                    <tr>
+                        <th>Event name</th>
+                        <th>Ghi khi nào (state thật vừa xảy ra)</th>
+                        <th>Identity</th>
+                        <th>Properties</th>
+                        <th>Metric dùng</th>
+                        <th>Tránh ghi trùng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>onboarding_started</code></td>
+                        <td>Màn value-prop render lần đầu trong phiên</td>
+                        <td>anon_id → user_id</td>
+                        <td>source, device, ts</td>
+                        <td>Activation, TTV</td>
+                        <td>1 lần/phiên (session flag)</td>
+                    </tr>
+                    <tr>
+                        <td><code>context_provided</code></td>
+                        <td>User xác nhận/sửa setup (hoặc chấp nhận default)</td>
+                        <td>anon_id</td>
+                        <td>days, party, budget, mood, used_defaults(bool)</td>
+                        <td>Activation funnel</td>
+                        <td>Ghi giá trị cuối khi rời bước, không mỗi lần đổi chip</td>
+                    </tr>
+                    <tr>
+                        <td><code>plan_generated</code><br><span class="badge act">First core action</span></td>
+                        <td>Bản nháp render với ≥3 mục khớp input</td>
+                        <td>anon_id/user_id</td>
+                        <td>plan_id, variant_count, matched_criteria, gen_ms</td>
+                        <td>Activation, TTV</td>
+                        <td>Dedupe theo session_id + input_hash; chỉ "first render"</td>
+                    </tr>
+                    <tr>
+                        <td><code>plan_edited</code></td>
+                        <td>Một chỉnh sửa được áp dụng vào bản nháp</td>
+                        <td>user_id</td>
+                        <td>plan_id, edit_type</td>
+                        <td>Engagement (edits/plan)</td>
+                        <td>Mỗi thao tác sửa = 1 event; autosave không tạo event</td>
+                    </tr>
+                    <tr>
+                        <td><code>plan_kept</code><br><span class="badge act">Core action</span></td>
+                        <td>Plan chuyển <em>draft → kept</em> (dùng/sao chép/lưu)</td>
+                        <td>user_id</td>
+                        <td>plan_id, plan_style, hotel, edits_count</td>
+                        <td>Completion, NSM, Retention</td>
+                        <td>Chỉ trên transition; re-copy không ghi lại</td>
+                    </tr>
+                    <tr>
+                        <td><code>permission_prompt</code></td>
+                        <td>Hỏi quyền (sau first value)</td>
+                        <td>user_id</td>
+                        <td>type(location/save), granted(bool)</td>
+                        <td>Guardrail UX</td>
+                        <td>1 lần/loại/phiên</td>
+                    </tr>
+                    <tr>
+                        <td><code>recovery_triggered</code></td>
+                        <td>Vào một nhánh recovery</td>
+                        <td>user_id</td>
+                        <td>type(insufficient_data / overpacked / stale_data)</td>
+                        <td>Recovery health</td>
+                        <td>1 lần/loại/plan</td>
+                    </tr>
+                    <tr>
+                        <td><code>return_planning_session</code></td>
+                        <td>User cũ mở một chu kỳ lập kế hoạch mới</td>
+                        <td>user_id</td>
+                        <td>days_since_last, trip_number</td>
+                        <td>Trip-cohort retention</td>
+                        <td>Phiên mới cách phiên cũ ≥ ngưỡng (vd 12h) & khác trip_id</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 class="mt24" style="font-size:15px">18 · Gắn event lên flow onboarding → core action</h3>
+            <div class="hflow">
+                <div class="node">
+                    <h4>Onboarding bắt đầu</h4>
+                    <p><code>onboarding_started</code></p>
+                </div>
+                <div class="node">
+                    <h4>Hoàn tất setup</h4>
+                    <p><code>context_provided</code></p>
+                </div>
+                <div class="node action">
+                    <h4>First core action</h4>
+                    <p><code>plan_generated</code></p>
+                </div>
+                <div class="node">
+                    <h4>Tinh chỉnh</h4>
+                    <p><code>plan_edited</code></p>
+                </div>
+                <div class="node value">
+                    <h4>Activation / Aha + giữ plan</h4>
+                    <p><code>plan_kept</code></p>
+                </div>
+            </div>
+
+            <h3 class="mt24" style="font-size:15px">19 · Tiêu chí nghiệm thu tracking (≥4)</h3>
+            <table class="tbl">
+                <tbody>
+                    <tr>
+                        <th style="width:30px">1</th>
+                        <td>Event chỉ ghi khi hành vi <strong>thật sự</strong> xảy ra — <code>plan_generated</code> chỉ
+                            khi bản nháp render với ≥3 mục, không khi bấm "Tạo" mà lỗi/đang tải.</td>
+                    </tr>
+                    <tr>
+                        <th>2</th>
+                        <td>Refresh / retry / autosave <strong>không tạo event trùng</strong> — dedupe theo
+                            <code>session_id + input_hash</code>; <code>plan_kept</code> chỉ ghi trên transition
+                            <em>draft → kept</em>; dùng idempotency key theo (user, plan_id, transition).
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>3</th>
+                        <td>Mỗi event đủ <strong>identity</strong> (anon_id hoặc user_id) và <strong>properties</strong>
+                            cần để tính metric & phân tích segment đã liệt kê.</td>
+                    </tr>
+                    <tr>
+                        <th>4</th>
+                        <td><strong>Timestamp & timezone nhất quán</strong> — lưu UTC kèm local offset; mọi tính toán
+                            cohort/TTV quy về UTC.</td>
+                    </tr>
+                    <tr>
+                        <th>5</th>
+                        <td>Event đủ để tính <strong>đúng công thức</strong> của từng metric trong bảng định nghĩa (đối
+                            chiếu cột "Event cần có").</td>
+                    </tr>
+                    <tr>
+                        <th>6</th>
+                        <td><strong>Không thu thập dữ liệu cá nhân không cần thiết</strong> — location chỉ ghi khi user
+                            bật (sau first value); không lưu nội dung nhạy cảm ngoài properties đã định nghĩa.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="notice info mt12"><span class="ic">ⓘ</span>
+                <div><strong>Ví dụ chống ghi trùng:</strong> hệ thống chỉ ghi <code>plan_kept</code> khi plan chuyển từ
+                    <em>draft</em> sang <em>kept</em>. Tải lại trang hay bấm "Sao chép" lần nữa <strong>không</strong>
+                    tạo thêm event cho cùng một lần chuyển trạng thái.
+                </div>
+            </div>
+        </section>
+
+        <!-- 12 DEMO PATH -->
+        <section class="block" id="s12">
+            <div class="sec-head">
+                <div class="sec-tag">12</div>
+                <div>
+                    <div class="eyebrow">Demo · <span class="badge day20">Day 20</span></div>
+                    <h2>Demo Path — 8 phút</h2>
+                    <div class="sub">Đường demo bám đúng khung thời gian của lab.</div>
+                </div>
+            </div>
+            <table class="tbl">
+                <thead>
+                    <tr>
+                        <th style="width:110px">Thời gian</th>
+                        <th>Nội dung</th>
+                        <th>Mở mục</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>0:00–1:00</td>
+                        <td>Problem, Persona, Why & Alternative (Đà Nẵng, cặp đôi đi làm, episodic)</td>
+                        <td><a href="#s01">01</a></td>
+                    </tr>
+                    <tr>
+                        <td>1:00–1:50</td>
+                        <td>Frequency, Core Action & Active User</td>
+                        <td><a href="#s02">02</a> · <a href="#s03">03</a></td>
+                    </tr>
+                    <tr>
+                        <td>1:50–2:40</td>
+                        <td>Retention metric & lý do chọn cadence (vì sao không DAU/D7)</td>
+                        <td><a href="#s03">03</a></td>
+                    </tr>
+                    <tr>
+                        <td>2:40–4:20</td>
+                        <td>Current flow → redesigned onboarding → first core action & TTV (demo bản tương tác)</td>
+                        <td><a href="#s04">04</a> · <a href="#s05">05</a> · <a href="#s06">06</a></td>
+                    </tr>
+                    <tr>
+                        <td>4:20–5:15</td>
+                        <td>North Star, Input Metrics, leading vs lagging</td>
+                        <td><a href="#s07">07</a> · <a href="#s08">08</a></td>
+                    </tr>
+                    <tr>
+                        <td>5:15–6:20</td>
+                        <td>Nature vs Nurture & Hook Model (và lý do không ép daily habit)</td>
+                        <td><a href="#s09">09</a> · <a href="#s10">10</a></td>
+                    </tr>
+                    <tr>
+                        <td>6:20–7:15</td>
+                        <td>Tracking requirement (event, properties, chống ghi trùng)</td>
+                        <td><a href="#s11">11</a></td>
+                    </tr>
+                    <tr>
+                        <td>7:15–8:00</td>
+                        <td>Before/After & thay đổi quan trọng nhất (smart default + delay permission)</td>
+                        <td><a href="#s06">06</a></td>
+                    </tr>
+                </tbody>
+            </table>
+            <h3 class="mt24" style="font-size:15px">Checklist nộp bài</h3>
+            <div class="grid2">
+                <div class="card good">
+                    <h4>✓ Product logic</h4>
+                    <p>Use case → persona → natural frequency → core action → active user nối liền mạch (mục 01–03).</p>
+                </div>
+                <div class="card good">
+                    <h4>✓ Onboarding → First Core Action</h4>
+                    <p>Có current flow, flow tối ưu (tương tác), activation/TTV, recovery và Before/After (mục 04–06).
+                    </p>
+                </div>
+                <div class="card good">
+                    <h4>✓ Metrics & Habit</h4>
+                    <p>Retention metric, North Star, Nature/Nurture & Hook Model đều khớp use case episodic (mục 07–10).
+                    </p>
+                </div>
+                <div class="card good">
+                    <h4>✓ Tracking</h4>
+                    <p>Metric có định nghĩa & công thức; event + properties đủ tính; có cách chống ghi sai/trùng (mục
+                        11).</p>
+                </div>
+                <div class="card">
+                    <h4>✓ Phân biệt Day 18 / Day 20</h4>
+                    <p>Badge <span class="badge day18">Day 18</span> vs <span class="badge day20">Day 20</span> xuyên
+                        suốt; prototype gốc ở <a href="preview.html" target="_blank">preview.html</a>.</p>
+                </div>
+                <div class="card">
+                    <h4>✓ Submission</h4>
+                    <p>Một liên kết duy nhất (trang này) + demo path ≤ 8 phút. Self-contained, không cần API.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="foot">WanderMind · Day 20 Lab — Retention, Engagement & Habit Loop · Track 1 · Khoá 02</div>
+    </main>
+
+    <div class="toast" id="toast"></div>
+    <script>
+        function toast(m) { var e = document.getElementById('toast'); e.textContent = m; e.classList.add('show'); clearTimeout(window._tt); window._tt = setTimeout(function () { e.classList.remove('show') }, 2600) }
+        // redesigned onboarding stepper
+        var R = ['r0', 'r1', 'r2'];
+        function goR(i) {
+            R.forEach(function (id, k) { document.getElementById(id).classList.toggle('active', k === i); document.getElementById('d' + k).classList.toggle('on', k <= i) });
+            if (i === 2) { renderEvidence(); document.getElementById('permAsk').style.display = ''; }
+            document.getElementById('s05').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        function picked(key) { var g = document.querySelector('.chips[data-key="' + key + '"] .chip.selected'); return g ? g.dataset.v : '' }
+        function renderEvidence() {
+            var crit = [picked('mood'), picked('days'), picked('party'), picked('budget')].filter(Boolean);
+            document.getElementById('evi').innerHTML = crit.map(function (c) { return '<span>✓ ' + c + '</span>' }).join('');
+            document.getElementById('why').innerHTML = '<strong>Vì sao lịch này:</strong> khớp ' + crit.join(' · ') + '; gom điểm gần nhau để bớt di chuyển, chừa khoảng nghỉ cho nhịp thoải mái.';
+        }
+        // chip selection within a group
+        document.querySelectorAll('.demo-wrap .chips').forEach(function (g) {
+            g.querySelectorAll('.chip').forEach(function (c) {
+                c.onclick = function () {
+                    g.querySelectorAll('.chip').forEach(function (x) { x.classList.remove('selected') }); c.classList.add('selected');
+                }
+            });
+        });
+        function skipAll() {
+            // insufficient-data recovery: use defaults, jump to draft, flag assumptions
+            goR(2);
+            toast('AI dùng mặc định và đánh dấu rõ các giả định — bạn có thể sửa 1 chạm.');
+            document.getElementById('why').innerHTML = '<strong>Giả định của AI (chưa có dữ liệu của bạn):</strong> 🏖 Biển & nắng · 3N2Đ · Cặp đôi · 4–7 triệu. Chạm bất kỳ mục để sửa ngay.';
+        }
+    </script>
+</body>
+
+</html>
